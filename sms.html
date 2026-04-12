@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Father & Sun Solar | SMS Sequences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f0f0;--white:#ffffff;--border:#e2e2e2;
+  --text:#111111;--text-muted:#555555;--text-light:#888888;
+  --green:#16a34a;--green-dark:#15803d;--green-bg:#f0fdf4;
+  --amber:#f59e0b;--amber-bg:#fffbeb;
+  --blue:#2563eb;--blue-bg:#eff6ff;
+  --red:#dc2626;--red-bg:#fef2f2;
+  --radius:8px;--radius-lg:12px;
+}
+html,body{min-height:100vh;background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);display:flex;flex-direction:column;align-items:center;}
+
+/* Header */
+.header{width:100%;background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:16px 1rem;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:44px;height:44px;flex-shrink:0;}
+.logo-text{display:flex;flex-direction:column;line-height:1.15;}
+.logo-name{font-size:18px;font-weight:800;color:#111;letter-spacing:-0.01em;}
+.logo-sub{font-size:9px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:#111;}
+
+/* Page */
+.page{width:100%;max-width:680px;padding:2rem 1rem 3rem;}
+.page-title{font-size:26px;font-weight:800;line-height:1.2;margin-bottom:0.5rem;}
+.page-sub{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:2rem;}
+
+/* Alert */
+.alert{background:var(--amber-bg);border:1px solid #fcd34d;border-radius:var(--radius);padding:0.75rem 1rem;display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.5;margin-bottom:2rem;}
+.alert-dot{width:8px;height:8px;background:var(--amber);border-radius:50%;flex-shrink:0;margin-top:4px;}
+.alert strong{font-weight:700;}
+
+/* Sequence card */
+.sequence-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:2rem;}
+
+.seq-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:1rem;}
+.seq-icon{width:40px;height:40px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.seq-icon.green{background:var(--green-bg);}
+.seq-icon.red{background:var(--red-bg);}
+.seq-icon.blue{background:var(--blue-bg);}
+.seq-meta{flex:1;}
+.seq-label{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);margin-bottom:4px;}
+.seq-title{font-size:17px;font-weight:800;line-height:1.3;margin-bottom:4px;}
+.seq-desc{font-size:13px;color:var(--text-muted);line-height:1.5;}
+.seq-meta-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:100px;}
+.pill.green{background:var(--green-bg);color:var(--green);border:1px solid #86efac;}
+.pill.amber{background:var(--amber-bg);color:#92400e;border:1px solid #fcd34d;}
+.pill.blue{background:var(--blue-bg);color:var(--blue);border:1px solid #93c5fd;}
+
+/* Messages */
+.messages{padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:0;}
+
+.msg-block{display:flex;flex-direction:column;gap:0;}
+
+.msg-bubble-wrap{display:flex;justify-content:flex-end;}
+.msg-bubble{background:#111;color:#fff;border-radius:16px 16px 4px 16px;padding:0.75rem 1rem;font-size:13px;line-height:1.6;max-width:88%;position:relative;}
+.msg-bubble .tag{display:inline;background:rgba(255,255,255,0.15);border-radius:4px;padding:1px 5px;font-size:11px;font-weight:600;font-family:monospace;}
+.msg-number{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-light);text-align:right;margin-bottom:5px;}
+
+.wait-row{display:flex;align-items:center;gap:10px;padding:0.75rem 0;margin:0 0.25rem;}
+.wait-line{flex:1;height:1px;background:var(--border);}
+.wait-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--text-light);background:#f5f5f5;border:1px solid var(--border);border-radius:100px;padding:3px 10px;white-space:nowrap;}
+
+/* Footer note */
+.seq-footer{padding:1rem 1.5rem;background:#fafafa;border-top:1px solid var(--border);font-size:12px;color:var(--text-light);line-height:1.5;}
+
+@media(max-width:480px){
+  .page{padding:1.5rem 0.75rem 2rem;}
+  .page-title{font-size:22px;}
+  .seq-header{padding:1rem 1.25rem;}
+  .messages{padding:1rem 1.25rem;}
+  .msg-bubble{max-width:96%;}
+  .seq-footer{padding:0.875rem 1.25rem;}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <svg class="logo-icon" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="22" y1="2" x2="22" y2="7" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      <line x1="22" y1="37" x2="22" y2="40" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      <line x1="2" y1="22" x2="7" y2="22" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      <line x1="37" y1="22" x2="42" y2="22" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      <line x1="6.1" y1="6.1" x2="9.6" y2="9.6" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      <line x1="34.4" y1="34.4" x2="37.9" y2="37.9" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      <line x1="37.9" y1="6.1" x2="34.4" y2="9.6" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      <line x1="9.6" y1="34.4" x2="6.1" y2="37.9" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+      <path d="M32 22a10 10 0 1 1-10-10" stroke="#111" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <path d="M22 32 L22 38" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M19 36 L22 40 L25 36" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-name">Father&amp;Sun</span>
+      <span class="logo-sub">Solar Energy</span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <h1 class="page-title">AI SMS Sequences</h1>
+  <p class="page-sub">These are the exact messages your AI (Sarah) sends automatically to every lead. Three sequences depending on the lead's situation. Review and let us know if you want to change anything.</p>
+
+  <div class="alert">
+    <div class="alert-dot"></div>
+    <div><strong>How to read this page:</strong> Each black bubble is a message Sarah sends. The labels between bubbles show how long the system waits before sending the next one. <span style="font-family:monospace;background:#fff3cd;padding:1px 4px;border-radius:3px;font-size:12px;">{{contact.first_name}}</span> gets replaced automatically with the lead's real name.</div>
+  </div>
+
+
+  <!-- SEQUENCE 1: 14-Day Campaign -->
+  <div class="sequence-card">
+    <div class="seq-header">
+      <div class="seq-icon green">⚡</div>
+      <div class="seq-meta">
+        <div class="seq-label">Sequence 1</div>
+        <div class="seq-title">14-Day Follow-Up Campaign</div>
+        <div class="seq-desc">Sent to qualified leads who fill out the form but don't call or book immediately. Sarah follows up persistently over 14 days.</div>
+        <div class="seq-meta-pills">
+          <span class="pill green">✓ Qualified leads</span>
+          <span class="pill amber">14 messages over 14 days</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="messages">
+
+      <div class="msg-block">
+        <div class="msg-number">Message 1 — Sent immediately</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hello <span class="tag">{{first_name}}</span>, Sarah here from Father &amp; Sun Solar - you just filled out our form about going solar. Homeowners paying $<span class="tag">{{electric_bill}}</span>/mo usually qualify to bring that down to almost nothing. I have your info pulled up - when would be a good time to connect?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 5 hours</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 2</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - tried to reach you earlier. Your electric bill is literally working against you every single month. Takes 15 minutes to see what you'd save. When works best for a quick call?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 1 day</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 3</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span>, 3 homeowners in your area locked in solar this week - all paying $0 out of pocket and cutting their bills by 80-90%. Your bill qualifies you for the same program. Would you be open to seeing the numbers?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 6 hours</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 4</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span> - still thinking about your situation. $<span class="tag">{{electric_bill}}</span>/mo is a lot of money going straight to the utility every single month with nothing to show for it. Would it make sense to spend 15 minutes going over what that looks like for your home?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 1 day</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 5</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span>, with a $<span class="tag">{{electric_bill}}</span>/mo bill there's usually $0 out of pocket to go solar. The monthly solar payment ends up lower than your current bill. You're basically paying the same but building equity instead of giving it away. Would that be worth exploring?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 6 hours</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 6</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - Florida utility rates have gone up multiple times in the last 4 years. Your $<span class="tag">{{electric_bill}}</span>/mo will be higher next year and the year after. Solar locks your rate in permanently. Would it make sense to at least explore that option?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 1 day</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 7 — Day 7 check-in</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - week 1 check. You filled out our form 7 days ago. If you've already gone with someone else totally fine, just let me know. If not - would you be open to seeing what's possible for your home specifically?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 6 hours</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 8</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - did you know solar adds $15,000-$25,000 to home value on average? You're not just cutting your bill - you're building an asset. With your bill at $<span class="tag">{{electric_bill}}</span>/mo the ROI is strong. Would it make sense to run the actual numbers for your home?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 1 day</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 9</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - you told us your bill is $<span class="tag">{{electric_bill}}</span>/mo. That money goes straight to the utility and you never see it again. Solar pays for itself and then keeps paying you. Would it make sense to at least see what that looks like for your specific home?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 6 hours</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 10</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - talked to a homeowner last week similar to you. Was hesitant for months. Finally got on a call, ran her numbers, she signed 3 days later. Her words: 'I had no idea it was this simple.' Would you be open to having that same conversation?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 1 day</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 11</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - there's something specific about the incentive available in your zip code right now that most homeowners don't know about. I don't want to explain it over text because the numbers speak louder. Would you be open to a 10-minute call to see it?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 6 hours</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 12</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - if cost or complexity is what's been stopping you, I get it. Most people think solar is complicated or expensive upfront. It's neither. $0 down, payment lower than your current bill, installed in days. Would it make sense to just verify that for your home?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 1 day</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 13 — Direct close</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - straight up. Are you interested in solar yes or no? I've reached out because I genuinely think you're leaving money on the table every month. But if it's a no, just say it and I'll stop. What's the answer?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 6 hours</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 14 — Final message</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - closing out your file. Reached out for 2 weeks because your situation made strong financial sense for solar. If the timing wasn't right I completely understand. If anything changes down the road we'll be here.</div></div>
+      </div>
+
+    </div>
+    <div class="seq-footer">🔁 After message 14 the sequence ends. If the lead replies at any point, Sarah responds and tries to book a call or transfer to a closer.</div>
+  </div>
+
+
+  <!-- SEQUENCE 2: Disqualified Bad Credit -->
+  <div class="sequence-card">
+    <div class="seq-header">
+      <div class="seq-icon red">⚠️</div>
+      <div class="seq-meta">
+        <div class="seq-label">Sequence 2</div>
+        <div class="seq-title">Disqualified — Bad Credit</div>
+        <div class="seq-desc">Sent to leads who don't meet the credit score threshold for solar financing. Sarah pivots to credit improvement and keeps the relationship warm for the future.</div>
+        <div class="seq-meta-pills">
+          <span class="pill amber">Credit score too low for solar</span>
+          <span class="pill blue">6 messages over ~4 days</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="messages">
+
+      <div class="msg-block">
+        <div class="msg-number">Message 1 — Sent immediately</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span>, Sarah here from Father &amp; Sun Solar - thanks for filling out our form. Based on what you shared we want to make sure you get the most out of this. Before going solar most homeowners in your situation find it helpful to get their credit in the best position possible first. Would you be open to some info on how to do that quickly?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 5 hours</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 2</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - a lot of homeowners don't realize that improving your credit score by even 50-100 points can completely change what solar programs you qualify for and what your monthly payment looks like. Would it make sense to take care of that step first so you're in the best position when you're ready?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 1 day</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 3</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span> - quick question. Has anyone ever walked you through exactly what's affecting your credit score and what you can do about it? Most people are surprised how fast it can move when you know what to focus on.</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 5 hours</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 4</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - the homeowners who get the best solar deals are the ones who come in with strong credit. It affects your rate, your monthly payment, and what programs you qualify for. Getting that sorted first is honestly the smartest move. Would you be open to a quick conversation about where to start?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 1 day</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 5</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span> - still here if you want to talk through the credit side of things. A lot of people go from not qualifying to getting approved in 60-90 days when they focus on the right things. Would that timeline work for your situation?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 1 day</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 6 — Final message</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - last time reaching out on this. When your credit is where it needs to be we'd love to revisit solar for your home - your bill puts you in a strong position for savings once that piece is sorted. If you ever want help getting there just reply and we'll point you in the right direction. — Sarah, Father &amp; Sun Solar</div></div>
+      </div>
+
+    </div>
+    <div class="seq-footer">🔁 After message 6 the sequence ends. If the lead replies, Sarah responds and can re-qualify them if their credit situation has improved.</div>
+  </div>
+
+
+  <!-- SEQUENCE 3: AC / Heating -->
+  <div class="sequence-card">
+    <div class="seq-header">
+      <div class="seq-icon blue">🌡️</div>
+      <div class="seq-meta">
+        <div class="seq-label">Sequence 3</div>
+        <div class="seq-title">Not Qualified for Solar — AC &amp; Heating</div>
+        <div class="seq-desc">Sent to leads who don't qualify for solar (renters, low bill, etc.) but may benefit from HVAC upgrades. Sarah keeps the door open while offering real value now.</div>
+        <div class="seq-meta-pills">
+          <span class="pill blue">Doesn't qualify for solar</span>
+          <span class="pill amber">6 messages over ~4 days</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="messages">
+
+      <div class="msg-block">
+        <div class="msg-number">Message 1 — Sent immediately</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span>, Sarah here from Father &amp; Sun Solar — thanks for filling out our form. Based on what you shared solar might not be the perfect fit just yet, but we work with homeowners on other ways to reduce home energy costs too. Would you be open to hearing about something that might make sense for your situation right now?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 5 hours</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 2</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - one of the biggest factors in high energy bills is actually an inefficient AC or heating system. Florida homeowners who upgrade their HVAC see significant drops in their monthly bill almost immediately. Is that something that's ever been on your radar?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 1 day</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 3</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span> - quick question. How old is your current AC system? Most units over 10 years are running at maybe 60% efficiency. That extra 40% is showing up in your electric bill every month. Would it make sense to at least find out what a newer system would save you?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 5 hours</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 4</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - a lot of homeowners don't realize there are financing options for HVAC upgrades with $0 down and payments that are often offset by the monthly savings on your bill. Basically pays for itself. Would that be worth a quick conversation?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 1 day</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 5</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span> - still thinking about your situation. Between AC efficiency, smart home energy systems, and other upgrades there are a few ways to bring that bill down without solar. Would you be open to hearing what makes the most sense for your home specifically?</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait 5 hours</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 6 — Final message</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble"><span class="tag">{{first_name}}</span> - last message from me on this. If your situation changes and solar becomes an option down the road we'd love to revisit it. In the meantime if you ever want to talk through other ways to cut your energy bill just reply anytime. — Sarah, Father &amp; Sun Solar</div></div>
+      </div>
+
+    </div>
+    <div class="seq-footer">🔁 After message 6 the sequence ends. If the lead replies, Sarah responds and can pivot back to solar if their situation changes.</div>
+  </div>
+
+  <!-- SEQUENCE 4: Referral Campaign -->
+  <div class="sequence-card">
+    <div class="seq-header">
+      <div class="seq-icon green">💰</div>
+      <div class="seq-meta">
+        <div class="seq-label">Sequence 4</div>
+        <div class="seq-title">Post-PTO Referral Campaign</div>
+        <div class="seq-desc">Sent to existing customers after their system goes live. Goal is to turn happy customers into referral sources. $500 per closed referral.</div>
+        <div class="seq-meta-pills">
+          <span class="pill green">✓ Active customers (post-PTO)</span>
+          <span class="pill blue">4 messages</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="messages">
+
+      <div class="msg-block">
+        <div class="msg-number">Message 1 — Sent at PTO (system goes live)</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span>, you're live. Most homeowners in Florida will spend the next 25 years paying whatever FPL decides to charge them. You're not one of them anymore. If someone in your circle - neighbor, family, friend - is still on the wrong side of that electric bill, you can change that for them right now. When they go live we put $500 in your pocket. Not a gift card, not a credit. Five hundred dollars. Drop their info here and we handle everything: https://referral-form-ten.vercel.app/</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait — days TBD</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 2</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span>, Father &amp; Sun. How are the production numbers looking? You're part of a small percentage of Florida homeowners who actually made this move. Most people talk about it for years and never do it. If you know someone who's been on the fence - now's the time to be the person who gets them off it. They'll remember that. And we'll send you $500 when they go live. Drop their info here: https://referral-form-ten.vercel.app/</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait — days TBD</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 3</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span>, Father &amp; Sun. Florida already cut net metering rates once. Most energy analysts expect another reduction before 2027. Every month someone you know waits, the economics get a little worse for them. You got in before the last change. If there's a homeowner in your circle still paying full price to FPL - passing our name along right now is genuinely doing them a favor. $500 comes to you when they're live: https://referral-form-ten.vercel.app/</div></div>
+      </div>
+
+      <div class="wait-row"><div class="wait-line"></div><div class="wait-badge">⏱ Wait — days TBD</div><div class="wait-line"></div></div>
+
+      <div class="msg-block">
+        <div class="msg-number">Message 4</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span>, Father &amp; Sun. We know referrals can feel awkward to bring up. Here's how it actually works with no weirdness: next time someone mentions their electric bill, you just say "talk to the people I used, they're solid." That's it. You don't explain solar, you don't pitch anything, you just pass the name. We take it from there. If they go live, $500 goes to you. Drop their info here: https://referral-form-ten.vercel.app/</div></div>
+      </div>
+
+    </div>
+    <div class="seq-footer">💡 Timing between messages in this sequence is still TBD — let us know how many days you want between each one and we'll set it up.</div>
+  </div>
+
+</div>
+</body>
+</html>
