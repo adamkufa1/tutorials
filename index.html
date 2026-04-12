@@ -586,6 +586,76 @@ html,body{min-height:100vh;background:var(--bg);font-family:'Inter',sans-serif;c
     <div class="seq-footer">✅ After message 9 the sequence ends. The post-PTO referral campaign (Sequence 4) takes over once the system goes live.</div>
   </div>
 
+
+  <!-- SEQUENCE 6: Talk Now -->
+  <div class="sequence-card">
+    <div class="seq-header">
+      <div class="seq-icon green">📞</div>
+      <div class="seq-meta">
+        <div class="seq-label">Sequence 6</div>
+        <div class="seq-title">Talk Now</div>
+        <div class="seq-desc">Fired when a lead selects "Talk Now" in the funnel. Sarah texts immediately and the lead is assigned to setter Eloah for a live call.</div>
+        <div class="seq-meta-pills">
+          <span class="pill green">Tag: talk-now</span>
+          <span class="pill blue">Assigned to: Eloah</span>
+        </div>
+      </div>
+    </div>
+    <div class="messages">
+      <div class="msg-block">
+        <div class="msg-number">Message 1 — Sent immediately</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span>, Sarah here from Father &amp; Sun Solar - just saw you're ready to connect. Someone from our team will be calling you in the next few minutes. Pick up when you see it.</div></div>
+      </div>
+    </div>
+    <div class="seq-footer">📲 Lead is assigned to Eloah immediately. She calls within 1-2 minutes.</div>
+  </div>
+
+  <!-- SEQUENCE 7: Visit Requested -->
+  <div class="sequence-card">
+    <div class="seq-header">
+      <div class="seq-icon blue">🏠</div>
+      <div class="seq-meta">
+        <div class="seq-label">Sequence 7</div>
+        <div class="seq-title">Visit Requested</div>
+        <div class="seq-desc">Fired when a lead selects "Schedule a Visit" in the funnel. Sarah confirms the appointment and the lead is assigned to setter Rodrigo.</div>
+        <div class="seq-meta-pills">
+          <span class="pill green">Tag: visit-requested</span>
+          <span class="pill blue">Assigned to: Rodrigo</span>
+        </div>
+      </div>
+    </div>
+    <div class="messages">
+      <div class="msg-block">
+        <div class="msg-number">Message 1 — Sent immediately</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span>, Sarah here from Father &amp; Sun Solar — you're all set. Our specialist will be at <span class="tag">{{full_address}}</span> on scheduled time. They'll do a quick walkthrough and give you real numbers on the spot. Reply here if anything changes.</div></div>
+      </div>
+    </div>
+    <div class="seq-footer">🏡 Lead is assigned to Rodrigo. He handles visit coordination and confirmation.</div>
+  </div>
+
+  <!-- SEQUENCE 8: Callback -->
+  <div class="sequence-card">
+    <div class="seq-header">
+      <div class="seq-icon green">🔁</div>
+      <div class="seq-meta">
+        <div class="seq-label">Sequence 8</div>
+        <div class="seq-title">Callback Requested</div>
+        <div class="seq-desc">Fired when a lead selects "Call Me Back" in the funnel. Sarah sends a confirmation text and the lead is assigned to setter Marcelo to call at the scheduled time.</div>
+        <div class="seq-meta-pills">
+          <span class="pill green">Tag: callback-requested</span>
+          <span class="pill blue">Assigned to: Marcelo</span>
+        </div>
+      </div>
+    </div>
+    <div class="messages">
+      <div class="msg-block">
+        <div class="msg-number">Message 1 — Sent immediately</div>
+        <div class="msg-bubble-wrap"><div class="msg-bubble">Hey <span class="tag">{{first_name}}</span>! We got your solar savings request for your home. Reply 1 to confirm we have the right number for you and we'll have a technician reach out shortly.</div></div>
+      </div>
+    </div>
+    <div class="seq-footer">📅 Lead is assigned to Marcelo. He calls at the time the lead requested.</div>
+  </div>
+
   <!-- HOW IT WORKS BEHIND THE SCENES -->
   <div class="section-divider">
     <div class="section-divider-line"></div>
